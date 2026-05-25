@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@layer components {
+  .btn-primaPagina {
+    @apply px-4 py-2 rounded-md bg-[#1B53BA] hover:bg-[#17489F] text-white font-semibold shadow-md;
+  }
+  .btn-successivo-precedente{
+    @apply px-4 py-2 rounded-md bg-[#E3350D] hover:bg-[#C72E0B] text-white font-semibold shadow-md;
+  }
+
+  .pokemon-card {
+    @apply bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col gap-6;
+  }
+
+  .pokemon-card-image {
+    @apply h-64 flex items-center justify-center rounded-xl bg-linear-to-b from-slate-100 to-white shadow;
+  }
+
+  .pokemon-card-title {
+    @apply text-3xl font-bold text-center tracking-wide;
+  }
+
+  .pokemon-card-types {
+    @apply flex justify-center gap-2 text-sm font-semibold text-gray-700;
+  }
+
+  .detail-open {
+    @apply w-full md:w-80 p-6;
+  }
+
+  .badgeTipo{
+    @apply px-2 py-1 rounded-full text-xs font-bold text-white whitespace-nowrap;
+  }
+
+}

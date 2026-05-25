@@ -1,0 +1,37 @@
+/****************************************************
+ * FONT POKÉMON LOCALI
+ ****************************************************/
+
+/* Pokémon Solid */
+@font-face {
+    font-family: 'PokemonSolid';
+    src: url('../font/pokemon-solid-font/PokemonSolidNormal-xyWR.ttf') format('truetype');
+}
+
+/* Pokémon Hollow */
+@font-face {
+    font-family: 'PokemonHollow';
+    src: url('../font/pokemon-hollow-font/PokemonHollowNormal-pyPZ.ttf') format('truetype');
+}
+
+/* Pokémon GB (GameBoy) */
+@font-face {
+    font-family: 'PokemonGB';
+    src: url('../font/pokemon-gb-font/PokemonGb-RAeo.ttf') format('truetype');
+}
+
+/****************************************************
+ * CLASSI PRONTE
+ ****************************************************/
+
+.font-pokemon {
+    font-family: 'PokemonSolid', sans-serif;
+}
+
+.font-pokemon-outline {
+    font-family: 'PokemonHollow', sans-serif;
+}
+
+.font-gameboy {
+    font-family: 'PokemonGB', monospace;
+}

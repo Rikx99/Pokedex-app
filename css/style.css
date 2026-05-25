@@ -1,0 +1,24 @@
+html, body{
+    height: 100%;
+    overflow: hidden;
+}
+
+.hidden{
+    display: none;
+}
+
+.loader{
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.pokeball-loader {
+  animation: pokeball-spin 1s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes pokeball-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

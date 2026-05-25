@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>PokèDex</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./dist/output.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/font.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body class="h-screen overflow-hidden pt-5">
+
+    <h1 class="font-pokemon text-[#F6C913] text-center text-4xl">Pokèmon Dashboard</h1>
+
+    <!-- CONTROLLI PAGINAZIONE -->
+    <div class="controls text-center my-5">
+        <button class="btn-primaPagina mr-3" onclick="loadpokemon(0)">Prima Pagina</button>
+        <button class="btn-successivo-precedente mr-3" onclick="loadpokemon(currentOffset - 20)">Precedente</button>
+        <button class="btn-successivo-precedente mr-3" onclick="loadpokemon(currentOffset + 20)">Successiva</button>
+    </div>
+
+    <!-- LOADER -->
+    <div id="loader" class="loader font-gameboy text-center my-80 flex flex-col items-center gap-4">
+         <img src="./img/pokeball.svg" class="pokeball-loader w-20 h-20" alt="Pokeball Loader">
+         <span>Caricamento Pokémon...</span>
+    </div>
+
+    <!-- LAYOUT PRINCIPALE -->
+    <div class="flex flex-col md:flex-row w-screen h-[calc(100vh-150px)] pt-5 relative">
+
+        <!-- COLONNA SINISTRA: TABELLONE -->
+        <div id="tableContainer" class="flex-1 p-4 h-full flex flex-col">
+
+            <!-- TABELLA SCROLLABILE -->
+            <div class="flex-1 overflow-auto">
+                <table id="pokemonTable" class="hidden text-left w-full bg-slate-50">
+                    <thead class="sticky top-0 bg-[#1B53BA] text-white z-10 text-sm md:text-base border-b border-white/20">
+                        <tr class="divide-x divide-white/20">
+                            <th class="px-3 py-2 w-20 md:w-24 text-center">Img</th>
+                            <th class="px-3 py-2 w-32 md:w-40">Nome</th>
+                            <th class="px-3 py-2 w-20 md:w-24 text-center">ID</th>
+                            <th class="px-3 py-2 w-32 md:w-40">Tipo</th>
+                            <th class="px-3 py-2 w-20 md:w-24 text-center">Altezza</th>
+                            <th class="px-3 py-2 w-20 md:w-24 text-center">Peso</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="pokemonTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- PAGINAZIONE -->
+            <div id="pagination" class="mt-4 text-center">
+                <div id="pageInfo"></div>
+            </div>
+
+        </div>
+
+       <!-- COLONNA DESTRA: DETAIL PANEL -->
+        <div id="detailPanel"
+             class="hidden
+             fixed inset-0 z-50 bg-white p-4 overflow-y-auto
+             opacity-0 translate-x-[120%]
+             transition-all md:static md:opacity-100 md:translate-x-0 md:w-1/3 md:block md:border-l md:border-gray-300">
+
+
+        <button id="closeDetail"class="absolute top-2 right-4 text-gray-500 text-xl">✕</button>
+
+        <div class="flex flex-col gap-6 px-4">
+            <h2 class="font-pokemon-outline text-center text-3xl">Dettagli</h2>
+
+            <div class="pokemon-card-image flex justify-center">
+                <img src="" alt="" id="detailImage" class="w-40 drop-shadow-lg">
+            </div>
+
+            <h2 id="detailNome" class="pokemon-card-title"></h2>
+            <p id="detailId" class="text-center font-gameboy text-gray-500 text-sm"></p>
+
+            <div id="detailTypes" class="pokemon-card-types"></div>
+
+            <div class="bg-white rounded-xl shadow border py-6 px-14 border-gray-100 mx-auto text-left">
+                <h3 class="text-lg text-center font-bold mb-3">Stats</h3>
+                <div id="detailStats" class="space-y-1 text-black font-gameboy tracking-wider text-sm"></div>
+            </div>
+        </div>
+</div>
+
+
+
+    <script src="main.js"></script>
+</body>
+</html>
